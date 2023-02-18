@@ -20,4 +20,5 @@ Opcode Matrix
 |  \_F  |         |  COMP   |         |         |         |         |         |         |         |         |         |         |         |         |         |         |
 
 *Floating point extension, not used.
+
 (Entries in parentheses are subject to change.)
