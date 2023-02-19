@@ -9,9 +9,9 @@ Opcode Matrix
 |  \_4  |   OUT   |   DIV   |  JNNEG  |   POP   |  FDIV*  |         |         |         |         |         |         |         |         |         |         |         |
 |  \_5  |         |   MOD   |  JNZER  |  PUSHR  |         |         |         |         |         |         |         |         |         |         |         |         |
 |  \_6  |         |   AND   |  JNPOS  |  POPR   |         |         |         |         |         |         |         |         |         |         |         |         |
-|  \_7  |         |   OR    |  JLES   | (IEXIT) |         |         |         |         |         |         |         |         |         |         |         |         |
+|  \_7  |         |   OR    |  JLES   |         |         |         |         |         |         |         |         |         |         |         |         |         |
 |  \_8  |         |   XOR   |  JEQU   |         |         |         |         |         |         |         |         |         |         |         |         |         |
-|  \_9  |         |   SHL   |  JGRE   |         |         |         |         |         |         |         |         |         |         |         |         |         |
+|  \_9  |         |   SHL   |  JGRE   | (IEXIT) |         |         |         |         |         |         |         |         |         |         |         |         |
 |  \_A  |         |   SHR   |  JNLES  |         |         |         |         |         |         |         |         |         |         |         |         |         |
 |  \_B  |         |   NOT   |  JNEQU  |         |         |         |         |         |         |         |         |         |         |         |         |         |
 |  \_C  |         |  SHRA   |  JNGRE  |         |         |         |         |         |         |         |         |         |         |         |         |         |
@@ -20,5 +20,4 @@ Opcode Matrix
 |  \_F  |         |  COMP   |         |         |         |         |         |         |         |         |         |         |         |         |         |         |
 
 *Floating point extension, not used.
-
 (Entries in parentheses are subject to change.)
