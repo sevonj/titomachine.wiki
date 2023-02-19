@@ -9,7 +9,7 @@ Opcode Matrix
 |  \_4  |   OUT   |   DIV   |  JNNEG  |   POP   |  FDIV*  |         |         |         |         |         |         |         |         |         |         |         |
 |  \_5  |         |   MOD   |  JNZER  |  PUSHR  |         |         |         |         |         |         |         |         |         |         |         |         |
 |  \_6  |         |   AND   |  JNPOS  |  POPR   |         |         |         |         |         |         |         |         |         |         |         |         |
-|  \_7  |         |   OR    |  JLES   | (IRET)  |         |         |         |         |         |         |         |         |         |         |         |         |
+|  \_7  |         |   OR    |  JLES   | (IEXIT) |         |         |         |         |         |         |         |         |         |         |         |         |
 |  \_8  |         |   XOR   |  JEQU   |         |         |         |         |         |         |         |         |         |         |         |         |         |
 |  \_9  |         |   SHL   |  JGRE   |         |         |         |         |         |         |         |         |         |         |         |         |         |
 |  \_A  |         |   SHR   |  JNLES  |         |         |         |         |         |         |         |         |         |         |         |         |         |
