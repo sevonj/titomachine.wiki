@@ -23,7 +23,7 @@ The value of second operand is simply `ADDR+Ri`.
 * **Mode 1 - Direct addressing:**  
 The value is fetched from memory (from address `ADDR+Ri`). 
 * **Mode 2 - Indirect addressing:**  
-`ADDR+Ri` points to a pointer (we do the the fetch twice).
+`ADDR+Ri` points to a pointer (we do the fetch twice).
 
 By default, mode is 1. Adding a mode sign "=", or "@" will let you change that.  
 * `ADD R2, =2` Mode 0: Immediate  
@@ -132,12 +132,12 @@ Data in (parentheses) is subject to change.
 | EXIT  | 0x32   |     | 1   | Subroutine return |      |
 | IEXIT | (0x39) | *   | 1   | Interrupt return  |      |
 #### Stack
-| Oper  | Value | P   | M   | Description                         | Note                     |
-| ----- | ----- | --- | --- | ----------------------------------- | ------------------------ |
-| PUSH  | 0x33  |     | 1   | SP is incremented *before* writing. |                          |
-| POP   | 0x34  |     | 1   | SP is decremented *after* reading.  | 2nd operand is not used. |
-| PUSHR | 0x35  |     | 1   | Push registers R0..R6 to stack.     | 2nd operand is not used. |
-| POPR  | 0x36  |     | 1   |                                     | 2nd operand is not used. |
+| Oper  | Value | P   | M   | Description                             | Note                        |
+| ----- | ----- | --- | --- | --------------------------------------- | --------------------------- |
+| PUSH  | 0x33  |     | 1   | SP is incremented *before* writing.     |                             |
+| POP   | 0x34  |     | 1   | SP is decremented *after* reading.      | 2nd operand must be Ri only |
+| PUSHR | 0x35  |     | 1   | Push registers R0..R6 (incl.) to stack. | 2nd operand is not used.    |
+| POPR  | 0x36  |     | 1   |                                         | 2nd operand is not used.    |
 #### System
 | Oper | Value  | P   | M   | Description                             | Note |
 | ---- | ------ | --- | --- | --------------------------------------- | ---- |
