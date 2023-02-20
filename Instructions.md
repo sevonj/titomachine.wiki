@@ -1,5 +1,5 @@
-### Instructions Basics:
-
+## Syntax Reference
+### Basics:
 An instruction contains three parts:  
 `Command`, `1st operand`, and `2nd operand`
 
@@ -15,28 +15,42 @@ Example instruction that does both: `ADD R1, =2(R2)`
 * `ADDR` is the address.
 * `Ri` is the second register.
 
-Mode has 3 possible values:
-0: Immediate operand.
-1: Direct addressing (points to a value in memory).
-2: Indirect addressing (points to a pointer in memory).
+### Second operand and addressing mode
+(Don't spend too much time thinking about this!)  
+  
+The second operand consists of `M` `ADDR` `Ri`.
+* **Mode 0 - Immediate operand:**  
+The value of second operand is simply `ADDR+Ri`. 
+* **Mode 1 - Direct addressing:**  
+The value is fetched from memory (from address `ADDR+Ri`). 
+* **Mode 2 - Indirect addressing:**  
+`ADDR+Ri` points to a pointer (we do the the fetch twice).
 
-The second operand consists of `M` `ADDR` `Ri`.  
-0: The final value is simply `ADDR`+`Ri`.  
-1: We do the above, but treat the result as a pointer. The value is fetched from memory. 
-2: We do the above, but treat the result as a pointer. The value is fetched from memory (again). 
+By default, mode is 1. Adding a mode sign "=", or "@" will let you change that.  
+* `ADD R2, =2` Mode 0: Immediate  
+* `ADD R2,  2` Mode 1: Direct  
+* `ADD R2, @2` Mode 2: Indirect   
 
-By default, mode is 1. Adding a mode sign "=", or "@" will decrement or increment the mode.  
+Note that if you don't specify an address, the mode is decremented by 1:
+* `ADD R2, =R1` Mode -1: This will not compile  
+* `ADD R2,  R1` Mode 0: Immediate  
+* `ADD R2, @R1` Mode 1: Direct  
 
-`ADD R2, =2` Immediate  
-`ADD R2, 2`  Direct  
-`ADD R2, @2` Indirect  
+For some instructions, such as `STORE` and `JUMP` default is 0:
+* `STORE R2, =2` Mode -1: You can't store a value into a value! It has to be an address.
+* `STORE R2,  2` Mode 0
+* `STORE R2, @2` Mode 1
+* `STORE R2, =R1` Mode -2: Super illegal.
+* `STORE R2,  R1` Mode -1: Still illegal.
+* `STORE R2, @R1` Mode 0: R1 tells the address
 
-The 32 bit instruction is structured the following way:
+### Instruction binary layout
+The 32 bits of an instruction is structured the following way:
 | Opcode      | Rj      | Mode   | Ri     | Address |
 | ----------- | ------- | ------ | ------ | ------- |
 | 8 bits      | 3 bits  | 2 bits | 3 bits | 16 bits |
 
-
+## Instructions Reference
 ### Opcode Matrix
 
 | **2nd byte🠖**<br>**1st byte🠗** | **0** | **1** | **2** | **3** | **4** | **5** | **6** | **7** | **8** | **9**   | **A** | **B** | **C** | **D** | **E** | **F** |
