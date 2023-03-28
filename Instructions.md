@@ -60,7 +60,7 @@ The 32 bits of an instruction is structured the following way:
 | ------ | ------ | ------ | ------ | ------- |
 | 8 bits | 3 bits | 2 bits | 3 bits | 16 bits |
 
-Note that unlike some real architectures, addressing mode and registers are not in the opcode. It is technically possible to use undocumented modes for some instructions.
+Note that unlike some real architectures, addressing mode and registers are not in the opcode. It is technically possible to use undocumented modes for some instructions, if you get around the compiler restrictions.
 
 # Instructions Reference
 ## Opcode Matrix
