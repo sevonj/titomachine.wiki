@@ -3,6 +3,9 @@
 160x120 color display. Compatible with programs intended for titokone display. It has a memory mapped framebuffer. This means that every pixel has a memory address. The first pixel (top left) is located at address 0x2000 (or 8192 in decimal). The three least significant bytes are mapped to the color values: ```0x00000RGB```, so writing ```0x00000F00``` to the framebuffer would result in a red pixel. The framebuffer is both readable and writable, but note that the it only stores the RGB values. The 5 other bytes will be lost.
 
 See the screen test program for an example on how to interact with the display:  
+
+![image](https://user-images.githubusercontent.com/100710152/229116944-b84c06fe-d5b1-4712-a336-3e986185b685.png)
+
 ```
 screen  equ 0x2000
 spstash equ 0x0100
@@ -19,7 +22,6 @@ color_w dc 0x0fff
 load r5, =screen
 sub  r5, =1     ; because push increments before writing!
 load r3, r5
-sub  sp, =3
 
 load r4, =160   ; R4 determines how many pixels to write in fill
 mul  r4, =15
