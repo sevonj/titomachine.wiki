@@ -51,6 +51,8 @@ The Control Unit mainly commands other components.
 | 22  | P    | Privileged mode: If not set, privileged instructions won't execute and instead set bit U. |
 | 21  | D    | Disable interrupts: If set, status bits won't trigger an exception.                       |
 
+Status bits GEL are set and cleared by `COMP` instruction. They are used by conditional branching instructions, such as `JLES` (jump if less). If any of the status bits OZUMIS are set, the CPU will move to an exception handler instead of fetching the next instruction. See [[Exceptions]].
+
 ## MMU
 The Memory Management Unit Reaponsible for memory access.
 
@@ -60,5 +62,3 @@ The Memory Management Unit Reaponsible for memory access.
 | LIMIT                         | Highest virtual address allowed.                    |
 | MAR (Memory Address Register) | When accessing memory, MMU writes the address here. |
 | MBR (Memory Buffer Register)  |     
-
-Bits GEL are set and cleared by `COMP` instruction. They are used by conditional branching instructions, such as `JLES` (jump if less). If any of the bits OZUMIS are set, the CPU will move to an exception handler instead of fetching the next instruction. See [[Exceptions]].
