@@ -1,8 +1,8 @@
-A simple 32-bit CPU with 8 general purpose registers (GPR)
+A simple 32-bit CPU with 8 proggrammer visible registers.
 
 ![image](https://github.com/sevonj/titomachine/wiki/CPU/cpu_diagram.drawio.png)
 
-Every register in the diagram is 32 bits wide.
+Every register shown in the diagram is 32 bits wide. The diagram omits some of the more advanced topics, such as the [[IVT|Exceptions#Interrupt-Vector-Table]]
 
 # CPU Components
 
@@ -13,37 +13,52 @@ ALU is responsible for performing arithmetic and bitwise operations on integers.
 FPU is responsible for operating on floating point values. This does not exist in Titomachine implementation. Floating point support may be added in future.
 
 ## General Purpose Registers (GPR)
-| Name    | Description                                                                                              |
-| ------- | -------------------------------------------------------------------------------------------------------- |
-| R0      | Always returns zero in 2nd operand. This is because there is no room for a separate "no register" state. |
-| R1      |                                                                                                          |
-| R2      |                                                                                                          |
-| R3      |                                                                                                          |
-| R4      |                                                                                                          |
-| R5      |                                                                                                          |
-| R6 (SP) | Works the same as any GPR, but used for Stack Pointer.                                                   |
-| R7 (FP) | Works the same as any GPR, but used for Frame Pointer.                                                   |
+These are your local workspace. If you want to operate on a value stored in memory, you need to load to a register first, and store it back to memory once you're done.
+
+| Register | Description                                                                                                       |
+| -------- | ----------------------------------------------------------------------------------------------------------------- |
+| R0       | Always returns zero in 2nd operand. Because there is no room for a separate "no register" state, R0 acts as such. |
+| R1       |                                                                                                                   |
+| R2       |                                                                                                                   |
+| R3       |                                                                                                                   |
+| R4       |                                                                                                                   |
+| R5       |                                                                                                                   |
+| R6 (SP)  | Works the same as any GPR, but used for Stack Pointer.                                                            |
+| R7 (FP)  | Works the same as any GPR, but used for Frame Pointer.                                                            |
 
 ## Control Unit (CU)
-| Name                      | Description                                                                  |
+Control Unit mainly commands other components.
+
+| Register                  | Description                                                                  |
 | ------------------------- | ---------------------------------------------------------------------------- |
 | PC (Program Counter)      | PC contains the memory address of the next instruction.                      |
 | IR (Instruction Register) | In execution, the first step is to load the instruction pointed by PC to IR. |
 | TR (Temporary Register)   | Value of the second operand is loaded here.                                  |
 | SR (Status Register)      | Individual bits of this register correspond to current state of operation    |
 
+## Memory Management Unit (MMU)
+Reaponsible for memory access.
+
+| Register                      | Description                                         |
+| ----------------------------- | --------------------------------------------------- |
+| BASE                          | The base is the offset of virtual address.          |
+| LIMIT                         | Highest virtual address allowed.                    |
+| MAR (Memory Address Register) | When accessing memory, MMU writes the address here. |
+| MBR (Memory Buffer Register)  |                                                     |
+
 ### SR bits:
-| idx | Name | Description                                                    |
-| --- | ---- | -------------------------------------------------------------- |
-| 31  | G    | Comparison result (Greater)                                    |
-| 30  | E    | Comparison result (Equal)                                      |
-| 29  | L    | Comparison result (Less)                                       |
-| 28  | O    | Overflow: Triggers exception                                   |
-| 27  | Z    | Zero division: Triggers exception                              |
-| 26  | U    | Unknown instruction: Triggers exception                        |
-| 25  | M    | Memory protection error: Triggers exception                    |
-| 24  | I    | Interrupt: Triggers exception                                  |
-| 23  | S    | SVC: Triggers exception                                        |
-| 22  | P    | Privileged mode: If not set, privileged instructions trigger U |
-| 21  | D    | Disable interrupts: I does not result in an exception          |
-| ..  | -    | unused bits                                                    |
+| idx | Name | Description                                                                               |
+| --- | ---- | ----------------------------------------------------------------------------------------- |
+| 31  | G    | Comparison result (Greater)                                                               |
+| 30  | E    | Comparison result (Equal)                                                                 |
+| 29  | L    | Comparison result (Less)                                                                  |
+| 28  | O    | Integer overflow (or underflow)                                                           |
+| 27  | Z    | Zero division                                                                             |
+| 26  | U    | Unknown instruction                                                                       |
+| 25  | M    | Memory protection error                                                                   |
+| 24  | I    | An Interrupt is waiting.                                                                  |
+| 23  | S    | SVC - SuperVisor Call                                                                     |
+| 22  | P    | Privileged mode: If not set, privileged instructions won't execute and instead set bit U. |
+| 21  | D    | Disable interrupts: If set, status bits won't trigger an exception.                       |
+
+Bits GEL are set and cleared by `COMP` instruction. They are used by conditional branching instructions, such as `JLES` (jump if less). If any of the bits OZUMIS are set, the CPU will move to an exception handler instead of fetching the next instruction. See [[Exceptions]].
