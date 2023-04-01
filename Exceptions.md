@@ -1,7 +1,7 @@
 When any of the status bits OZUMIS are set in the [[SR|CPU#CU]], the CPU will jump to an exception handler. The check can be disabled by setting interrupt disable on the SR.
 
 # Exception Handlers
-An exception handler is a piece of TTK-code that determines what to do in case of an interrupt or an error. Titomachine by default sneaks in a basic set of handlers compatible with faux SVC in Titokone. Most of these are placeholders consisting of a single HCF instruction that kills your instance. Source code for default handlers can be found [here](https://github.com/sevonj/titomachine/blob/master/samples/svc.k91).
+An exception handler is a piece of TTK-code that determines what to do in case of an interrupt or an error. Titomachine by default sneaks in a basic set of handlers to address 0x1800. The default SVCs are intended follow the function of the faux SVCs in Titokone. Most of exception handlers are placeholders consisting of a single HCF instruction that kills your instance. Source code for default handlers can be found [here](https://github.com/sevonj/titomachine/blob/master/samples/svc.k91).
 
 
 # Interrupt Vector Table
@@ -14,7 +14,7 @@ The Interrupt Vector Table (IVT) is a set of CPU registers that contains the mem
 | 2     | U   | any | Unknown instruction     | HCF       |       |                                     |
 | 3     | M   | any | Forbidden Memory access | HCF       |       |                                     |
 | 4     |     | -   | unused                  | HCF       |       |                                     |
-| 5     | I   | 5   | Memory parity error     | HCF       |       | How do you get here in an emulator? |
+| 5     | I   | 5   | Memory parity error     | HCF       |       | Seems rather unlikely to get in an emulator.|
 | 6     | I   | 6   | Timer interrupt         | HCF       |       |                                     |
 | 7     | I   | 7   | Keyboard                | HCF       |       |                                     |
 | 8     | I   | 8   | Mouse                   | HCF       |       |                                     |
