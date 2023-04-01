@@ -2,9 +2,17 @@ A simple 32-bit CPU with 8 general purpose registers (GPR)
 
 ![image](https://github.com/sevonj/titomachine/wiki/CPU/cpu_diagram.drawio.png)
 
-Every register in the diagram is 32 bits. 
+Every register in the diagram is 32 bits wide.
 
-### General Purpose Registers (GPR)
+# CPU Components
+
+## Arithmetic Logic Unit (ALU)
+ALU is responsible for performing arithmetic and bitwise operations on integers.
+
+## Floating Point Unit (FPU)
+FPU is responsible for operating on floating point values. This does not exist in Titomachine implementation. Floating point support may be added in future.
+
+## General Purpose Registers (GPR)
 | Name    | Description                                                                                              |
 | ------- | -------------------------------------------------------------------------------------------------------- |
 | R0      | Always returns zero in 2nd operand. This is because there is no room for a separate "no register" state. |
@@ -16,7 +24,7 @@ Every register in the diagram is 32 bits.
 | R6 (SP) | Works the same as any GPR, but used for Stack Pointer.                                                   |
 | R7 (FP) | Works the same as any GPR, but used for Frame Pointer.                                                   |
 
-### Control Unit (CU)
+## Control Unit (CU)
 | Name                      | Description                                                                  |
 | ------------------------- | ---------------------------------------------------------------------------- |
 | PC (Program Counter)      | PC contains the memory address of the next instruction.                      |
@@ -24,7 +32,7 @@ Every register in the diagram is 32 bits.
 | TR (Temporary Register)   | Value of the second operand is loaded here.                                  |
 | SR (Status Register)      | Individual bits of this register correspond to current state of operation    |
 
-SR bits:
+### SR bits:
 | idx | Name | Description                                                    |
 | --- | ---- | -------------------------------------------------------------- |
 | 31  | G    | Comparison result (Greater)                                    |
