@@ -1,19 +1,19 @@
-A simple 32-bit CPU with 8 proggrammer visible registers.
+A simple 32-bit CPU with 8 programmer visible registers.
 
 ![image](https://github.com/sevonj/titomachine/wiki/CPU/cpu_diagram.drawio.png)
 
-Every register shown in the diagram is 32 bits wide. The diagram omits some of the more advanced topics, such as the [[IVT|Exceptions#Interrupt-Vector-Table]]
+Every register shown in the diagram is 32 bits wide. The diagram omits some of the more advanced topics, such as the [[Interrupt Vector Table|Exceptions#Interrupt-Vector-Table]]
 
 # CPU Components
 
-## Arithmetic Logic Unit (ALU)
-ALU is responsible for performing arithmetic and bitwise operations on integers.
+## ALU
+The Arithmmetic Logical Unit is responsible for performing arithmetic and bitwise operations on integers.
 
-## Floating Point Unit (FPU)
-FPU is responsible for operating on floating point values. This does not exist in Titomachine implementation. Floating point support may be added in future.
+## FPU
+The Floating Point Unit is responsible for operating on floating point values. This does not exist in Titomachine implementation. Floating point support may be added in future.
 
-## General Purpose Registers (GPR)
-These are your local workspace. If you want to operate on a value stored in memory, you need to load to a register first, and store it back to memory once you're done.
+## GPRs
+The General Purpose Registers are your local workspace. If you want to operate on a value stored in memory, you need to load to a register first, and store it back to memory once you're done.
 
 | Register | Description                                                                                                       |
 | -------- | ----------------------------------------------------------------------------------------------------------------- |
@@ -26,25 +26,15 @@ These are your local workspace. If you want to operate on a value stored in memo
 | R6 (SP)  | Works the same as any GPR, but used for Stack Pointer.                                                            |
 | R7 (FP)  | Works the same as any GPR, but used for Frame Pointer.                                                            |
 
-## Control Unit (CU)
-Control Unit mainly commands other components.
+## CU
+The Control Unit mainly commands other components.
 
 | Register                  | Description                                                                  |
 | ------------------------- | ---------------------------------------------------------------------------- |
 | PC (Program Counter)      | PC contains the memory address of the next instruction.                      |
 | IR (Instruction Register) | In execution, the first step is to load the instruction pointed by PC to IR. |
 | TR (Temporary Register)   | Value of the second operand is loaded here.                                  |
-| SR (Status Register)      | Individual bits of this register correspond to current state of operation    |
-
-## Memory Management Unit (MMU)
-Reaponsible for memory access.
-
-| Register                      | Description                                         |
-| ----------------------------- | --------------------------------------------------- |
-| BASE                          | The base is the offset of virtual address.          |
-| LIMIT                         | Highest virtual address allowed.                    |
-| MAR (Memory Address Register) | When accessing memory, MMU writes the address here. |
-| MBR (Memory Buffer Register)  |                                                     |
+| SR (Status Register)      | Individual bits of this register correspond to current state of operation    |                                                |
 
 ### SR bits:
 | idx | Name | Description                                                                               |
@@ -60,5 +50,15 @@ Reaponsible for memory access.
 | 23  | S    | SVC - SuperVisor Call                                                                     |
 | 22  | P    | Privileged mode: If not set, privileged instructions won't execute and instead set bit U. |
 | 21  | D    | Disable interrupts: If set, status bits won't trigger an exception.                       |
+
+## MMU
+The Memory Management Unit Reaponsible for memory access.
+
+| Register                      | Description                                         |
+| ----------------------------- | --------------------------------------------------- |
+| BASE                          | The base is the offset of virtual address.          |
+| LIMIT                         | Highest virtual address allowed.                    |
+| MAR (Memory Address Register) | When accessing memory, MMU writes the address here. |
+| MBR (Memory Buffer Register)  |     
 
 Bits GEL are set and cleared by `COMP` instruction. They are used by conditional branching instructions, such as `JLES` (jump if less). If any of the bits OZUMIS are set, the CPU will move to an exception handler instead of fetching the next instruction. See [[Exceptions]].
