@@ -38,6 +38,10 @@ The Control Unit mainly commands other components.
 | SR (Status Register)      | Individual bits of this register correspond to current state of operation    |                                                |
 
 ### Status Bits
+|                       ![image](https://user-images.githubusercontent.com/100710152/229309442-9f34d042-2e7d-410d-9b3b-9151442d2b7e.png)                       |
+| :----------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| *If your program fails, you can look at the Status Register for clues. In this example, the letter Z tells us that the program attempted to divide by zero.* |
+
 | idx | Name | Description                                                                               |
 | --- | ---- | ----------------------------------------------------------------------------------------- |
 | 31  | G    | Comparison result (Greater)                                                               |
@@ -51,6 +55,8 @@ The Control Unit mainly commands other components.
 | 23  | S    | SVC - SuperVisor Call                                                                     |
 | 22  | P    | Privileged mode: If not set, privileged instructions won't execute and instead set bit U. |
 | 21  | D    | Disable interrupts: If set, status bits won't trigger an exception.                       |
+
+
 
 Status bits GEL are set and cleared by `COMP` instruction. They are used by conditional branching instructions, such as `JLES` (jump if less). If any of the status bits OZUMIS are set, the CPU will move to an exception handler instead of fetching the next instruction. See [[Exceptions]].
 
