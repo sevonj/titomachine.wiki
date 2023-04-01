@@ -14,6 +14,7 @@ The Floating Point Unit is responsible for operating on floating point values. T
 
 ## GPRs
 The General Purpose Registers are your local workspace. If you want to operate on a value stored in memory, you need to load to a register first, and store it back to memory once you're done.
+The stack pointer is (TODO explanation) ... fp ...
 
 | Register | Description                                                                                                       |
 | -------- | ----------------------------------------------------------------------------------------------------------------- |
@@ -36,7 +37,7 @@ The Control Unit mainly commands other components.
 | TR (Temporary Register)   | Value of the second operand is loaded here.                                  |
 | SR (Status Register)      | Individual bits of this register correspond to current state of operation    |                                                |
 
-### SR bits:
+### Status Bits
 | idx | Name | Description                                                                               |
 | --- | ---- | ----------------------------------------------------------------------------------------- |
 | 31  | G    | Comparison result (Greater)                                                               |
@@ -52,6 +53,8 @@ The Control Unit mainly commands other components.
 | 21  | D    | Disable interrupts: If set, status bits won't trigger an exception.                       |
 
 Status bits GEL are set and cleared by `COMP` instruction. They are used by conditional branching instructions, such as `JLES` (jump if less). If any of the status bits OZUMIS are set, the CPU will move to an exception handler instead of fetching the next instruction. See [[Exceptions]].
+
+Currently there is no method to access P or D.
 
 ## MMU
 The Memory Management Unit Reaponsible for memory access.
