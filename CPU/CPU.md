@@ -2,7 +2,7 @@ A simple 32-bit CPU with 8 programmer visible registers.
 
 ![image](https://github.com/sevonj/titomachine/wiki/CPU/cpu_diagram.drawio.png)
 
-Every register shown in the diagram is 32 bits wide. The diagram omits some of the more advanced topics, such as the [[Interrupt Vector Table|Exceptions#Interrupt-Vector-Table]]
+Every register shown in the diagram is 32 bits wide. The diagram omits some of the more advanced topics.
 
 # CPU Components
 
@@ -30,17 +30,17 @@ The stack pointer is (TODO explanation) ... fp ...
 ## CU
 The Control Unit mainly commands other components.
 
-| Register                  | Description                                                                  |
-| ------------------------- | ---------------------------------------------------------------------------- |
-| PC (Program Counter)      | PC contains the memory address of the next instruction.                      |
-| IR (Instruction Register) | In execution, the first step is to load the instruction pointed by PC to IR. |
-| TR (Temporary Register)   | Value of the second operand is loaded here.                                  |
-| SR (Status Register)      | Individual bits of this register correspond to current state of operation    |                                                |
+| Register                  | Description                                                                                                     |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| PC (Program Counter)      | PC contains the memory address of the next instruction. Incremented right after fetching the instruction to IR. |
+| IR (Instruction Register) | In execution, the first step is to load the instruction pointed by PC to IR.                                    |
+| TR (Temporary Register)   | Value of the second operand is loaded here.                                                                     |
+| SR (Status Register)      | Individual bits of this register correspond to current state of operation                                       |
 
 ### Status Bits
-|                       ![image](https://user-images.githubusercontent.com/100710152/229309442-9f34d042-2e7d-410d-9b3b-9151442d2b7e.png)                       |
-| :----------------------------------------------------------------------------------------------------------------------------------------------------------: |
-| *If your program fails, you can look at the Status Register for clues. In this example, the letter Z tells us that the program attempted to divide by zero.* |
+|                      ![image](https://user-images.githubusercontent.com/100710152/229309442-9f34d042-2e7d-410d-9b3b-9151442d2b7e.png)                       |
+| :---------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| *If your program fails, you can look at the Status Register for clues. In this example the letter Z tells us that the program attempted to divide by zero.* |
 
 | idx | Name | Description                                                                               |
 | --- | ---- | ----------------------------------------------------------------------------------------- |
@@ -65,9 +65,35 @@ Currently there is no method to access P or D.
 ## MMU
 The Memory Management Unit Reaponsible for memory access.
 
-| Register                      | Description                                         |
-| ----------------------------- | --------------------------------------------------- |
-| BASE                          | The base is the offset of virtual address.          |
-| LIMIT                         | Highest virtual address allowed.                    |
-| MAR (Memory Address Register) | When accessing memory, MMU writes the address here. |
-| MBR (Memory Buffer Register)  |     
+| Register                      | Description                                   |
+| ----------------------------- | --------------------------------------------- |
+| BASE                          | The base is the offset of virtual address.    |
+| LIMIT                         | Highest virtual address allowed.              |
+| MAR (Memory Address Register) | When accessing memory, the address goes here. |
+| MBR (Memory Buffer Register)  | When accessing memory, the value goes here.   |
+| BUSCTL (Bus Control Register) | When accessing memory, the command goes here  |
+
+### Virtual addresses
+todo explanation
+Currently there is no way to access BASE and LIMIT registers.
+
+### MAR, MBR, and BUSCTL
+The CPU is connected to the **System Bus** via the MMU. The system bus consists of **Address Bus**, **Data Bus**, and **Control Bus**. 
+
+- MAR is directly wired to the address bus.
+- MBR is directly wired to the data bus.
+- BUSCTL is directly wired to the control bus.
+
+The point of these registers is probably best explained by giving an example.
+
+Steps taken when the CPU writes to memory:
+1. MMU writes the address to MAR.
+2. MMU writes the value to MBR.
+3. MMU writes "write" command to BUSCTL.
+4. Memory device sees command, address, and value. It writes the value to the address.
+
+Steps taken when the CPU reads from memory:
+1. MMU writes the address to MAR.
+2. MMU writes "read" command to BUSCTL.
+4. Memory device sees command, address, and value. It reads the specified address and sends the value to Data Bus.
+5. MMU sees the value in MBR and sends it to CU.
