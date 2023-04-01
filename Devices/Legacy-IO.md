@@ -1,5 +1,3 @@
-# Legacy IO Devices
-
 CRT and KBD (Monitor and Keyboard) are the simplest way to input and display numbers.  
 ```OUT R1, =CRT``` This will send the value of R1 to CRT  
 ```IN R1, =KBD``` This will take input and store it in R1
