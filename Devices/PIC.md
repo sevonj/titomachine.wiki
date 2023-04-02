@@ -44,3 +44,13 @@ Write Behaviour:
 
 # Timer
 The builtin timer decrements every millisecond. When it reaches 0, it sets the timer interrupt flag and resets to its reload value. The timer is an unsigned 32-bit integer. Reload value 0 disables the timer. The reload value is by default 0.
+
+Example usage:
+```
+LOAD R1, =5000  ; 5000 ms
+OUT  R1, =0x22  ; Send wait time to timer
+HLT             ; Halt
+LOAD R1, =420   ; The machine should continue after 5 seconds.
+OUT  R1, =CRT   ; 
+HCF             ; End
+```
