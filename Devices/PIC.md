@@ -19,9 +19,11 @@ Interrupt map (subject to change):
 | 7   |        |
 
 Ports:
- - Port 0: Command
- - Port 1: Mask
- - Port 2: Timer
+| Port | CPU Port | Name    |
+| ---- | -------- | ------- |
+| 0    | 0x20     | Command |
+| 1    | 0x21     | Mask    |
+| 2    | 0x22     | Timer   |
 
 Read Behaviour:
 | Port | Effect                |
