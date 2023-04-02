@@ -1,8 +1,6 @@
 The machine has both memory mapped (MMIO), and port mapped (PMIO) devices. MMIO is accessed like any memory, while ports are accessed using IN / OUT instructions. 
 
-R/W columns describe behaviour on read / write. "-" means that access results in a memory protection error, so don't try to write into the keyboard or something.
-
-The device page will contain explanation for any asterisk*.
+Some ports and addresses are read or write only. Don't write into the keyboard, for example. The device page should have an explanation on R/W behaviour.
 
 ### Memory Map
 | Addr range (hex) | (decimal)    | Name                                 | Description     |
@@ -11,20 +9,24 @@ The device page will contain explanation for any asterisk*.
 | 0x2000..=0x6AFF  | 8192..=27391 | [[Display_Classic\|Display_Classic]] | Graphics screen |
 
 ### Port Map
-| Port | Symbol             | Desc                                                  |
-| ---- | ------------------ | ----------------------------------------------------- |
-| 0    | [[CRT\|Legacy IO]] | Legacy output device. Easiest way to output a number. |
-| 1    | [[KBD\|Legacy IO]] | Legacy input device. Easiest way to input a number.   |
-| 2    | RTC                | Real-Time Clock. Returns local Unix time (32-bit)     |
-| 6    | STDIN              | Dummy device. Don't use.                              |
-| 7    | STDOUT             | Dummy device. Don't use.                              |
+| Port | Device             | Symbol | Desc                                                  |
+| ---- | ------------------ | ------ | ----------------------------------------------------- |
+| 0x00 | [[CRT\|Legacy IO]] | CRT    | Legacy output device. Easiest way to output a number. |
+| 0x01 | [[KBD\|Legacy IO]] | KBD    | Legacy input device. Easiest way to input a number.   |
+| 0x02 | [[RTC]]            | RTC    | Real-Time Clock. Returns local Unix time (32-bit)     |
+| ..   |                    |        |                                                       |
+| 0x06 | STDIN              | -      | Dummy device. Don't use.                              |
+| 0x07 | STDOUT             | -      | Dummy device. Don't use.                              |
+| ..   |                    |        |                                                       |
+| 0x20 | [[PIC]]            | -      | PIC 0: Command port                                   |
+| 0x21 | [[PIC]]            | -      | PIC 1: Mask port                                      |
+| 0x22 | [[PIC]]            | -      | PIC 2: Interrupt timer                                |
 
 The compiler has builtin symbols for each port. For example, ```IN R1, =KBD``` will read from port 1, which is the keyboard device.
 
-### List of not-yet implemented PMIO devices
+### List of planned ports
 | Port | Symbol  | Desc                                                         |
 | ---- | ------- | ------------------------------------------------------------ |
-| ?    | PIC     | Programmable Interrupt Controller                            |
 | ?    | GAMEPAD | Pollable gamepad device for an actually usable input method. |
 | ?    | MIDI    | Midi input / output controller.                              |
 | ?    | SID?    | Simple sound chip                                            |
