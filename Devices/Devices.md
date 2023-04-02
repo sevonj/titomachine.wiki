@@ -9,20 +9,24 @@ Some ports and addresses are read or write only. Don't write into the keyboard, 
 | 0x2000..=0x6AFF  | 8192..=27391 | [[Display_Classic\|Display_Classic]] | Graphics screen |
 
 ### Port Map
-| Port | Device             | Symbol | Desc                                                  |
-| ---- | ------------------ | ------ | ----------------------------------------------------- |
-| 0x00 | [[CRT\|Legacy IO]] | CRT    | Legacy output device. Easiest way to output a number. |
-| 0x01 | [[KBD\|Legacy IO]] | KBD    | Legacy input device. Easiest way to input a number.   |
-| 0x02 | [[RTC]]            | RTC    | Real-Time Clock. Returns local Unix time (32-bit)     |
-| ..   |                    |        |                                                       |
-| 0x06 | STDIN              | -      | Dummy device. Don't use.                              |
-| 0x07 | STDOUT             | -      | Dummy device. Don't use.                              |
-| ..   |                    |        |                                                       |
-| 0x20 | [[PIC]]            | -      | PIC 0: Command port                                   |
-| 0x21 | [[PIC]]            | -      | PIC 1: Mask port                                      |
-| 0x22 | [[PIC]]            | -      | PIC 2: Interrupt timer                                |
+| Port | (dec) | Device             | Symbol | Desc                                                  |
+| ---- | ----- | ------------------ | ------ | ----------------------------------------------------- |
+| 0x00 | 0     | [[CRT\|Legacy IO]] | CRT    | Legacy output device. Easiest way to output a number. |
+| 0x01 | 1     | [[KBD\|Legacy IO]] | KBD    | Legacy input device. Easiest way to input a number.   |
+| 0x02 | 2     | [[RTC]]            | RTC    | Real-Time Clock. Returns local Unix time (32-bit)     |
+| ..   | ..    |                    |        |                                                       |
+| 0x06 | 6     | STDIN              | -      | Dummy device. Don't use.                              |
+| 0x07 | 7     | STDOUT             | -      | Dummy device. Don't use.                              |
+| ..   | ..    |                    |        |                                                       |
+| 0x20 | 32    | [[PIC]]            | -      | PIC 0: Command port                                   |
+| 0x21 | 33    | [[PIC]]            | -      | PIC 1: Mask port                                      |
+| 0x22 | 34    | [[PIC]]            | -      | PIC 2: Interrupt timer                                |
 
-The compiler has builtin symbols for each port. For example, ```IN R1, =KBD``` will read from port 1, which is the keyboard device.
+The compiler has builtin symbols for some ports.
+
+Example usage:
+- `IN R1, =KBD` will read from port 1, which is the keyboard device. 
+- `OUT R1, =34` will write to interrupt timer.
 
 ### List of planned ports
 | Port | Symbol  | Desc                                                         |
