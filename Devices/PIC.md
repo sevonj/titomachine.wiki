@@ -54,4 +54,4 @@ LOAD R1, =420   ; The machine should continue after 5 seconds.
 OUT  R1, =CRT   ; 
 HCF             ; End
 ```
-More at [Exceptions] page.
+More at [[Exceptions]] page.
