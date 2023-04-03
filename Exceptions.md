@@ -11,7 +11,7 @@ A device has caused an exception. See [[PIC]] for details on how to use interrup
 - **Supervisor Call (SVC):**  
 The program has explicitly called the system software with `SVC` instruction.
 
-By default, Titomachine sneaks in a basic set of handlers to address 0x1800. The default SVCs are intended follow the function of the faux SVCs in Titokone. Most of exception handlers are placeholders consisting of a single HCF instruction that kills your instance. Source code for default handlers can be found [here](https://github.com/sevonj/titomachine/blob/master/samples/svc.k91). Notice how status bits I and S have multiple handlers. When an interrupt, or an SVC occurs, The CPU will find the index from TR.
+By default, Titomachine sneaks in a basic set of handlers to address 0x1E00. The default SVCs are intended follow the function of the faux SVCs in Titokone. Most of exception handlers are placeholders consisting of a single HCF instruction that kills your instance. Source code for default handlers can be found [here](https://github.com/sevonj/titomachine/blob/master/samples/svc.k91). Notice how status bits I and S have multiple handlers. When an interrupt, or an SVC occurs, The CPU will find the index from TR.
 
 
 # Interrupt Vector Table
