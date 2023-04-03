@@ -1,12 +1,13 @@
-TTK-91 is a 32-bit architecture with an easy to use instruction set.
+TTK-91 is a 32-bit register machine with an easy to use instruction set.
 
 # Quick links
-* [[Instruction set reference|Instructions]]
+* [[Instruction set reference|ISA]]
+* [[CPU]]
 * [[Devices, ports, addresses|Devices]]
 * [Documentation from Titokone project](https://www.cs.helsinki.fi/group/titokone/ttk91_ref_en.html)
 
 # Building
-Building the project is very simple:
+Building the project is easy:
 
 - Clone or download the project
 - [Make sure that Rust is installed](https://www.rust-lang.org/)
