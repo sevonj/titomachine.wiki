@@ -56,8 +56,6 @@ Ri is 3 bits long, which means that there are exactly 8 possible combinations, o
 * `ADD R2, =7(R0)`
 * `ADD R2, =7    `
 
-### Undefined behavior
-If you somehow manage to get around compiler restrictions, you could for example use mode 2 for `STORE`. You may have also noticed that the mode consists of two bits, and that largest value that can fit into two bits is 3. The spec does not recognize a mode 3, but the emulated CPU may interpret it as a "doubly indirect mode" with three memory fetches.
 
 ## Instruction binary layout
 The 32 bits of an instruction is structured the following way:
