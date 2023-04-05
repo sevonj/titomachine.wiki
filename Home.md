@@ -17,4 +17,4 @@ Building the project is easy:
 ## Build profile
 I recommed using the release profile (`--release`). This should give about 4x performance boost over the default profile.
 
-[Build flags tested](https://blogs.helsinki.fi/sexjuliu/2023/04/05/titomachine-build-profile/)
+More: [build flags tested](https://blogs.helsinki.fi/sexjuliu/2023/04/05/titomachine-build-profile/)
