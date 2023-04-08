@@ -1,10 +1,10 @@
 TTK-91 is a 32-bit register machine with an easy to use instruction set.
 
 # Quick links
-- [[Instruction set reference|ISA]]
-- [CPU](https://github.com/sevonj/titomachine/wiki/CPU)
-- [[Memory]]
-- [[Devices, ports, addresses|Devices]]
+- [Instruction set reference](ISA)
+- [CPU](CPU)
+- [Memory](Memory)
+- [Devices, ports, addresses](Devices)
 - [Documentation from Titokone project](https://www.cs.helsinki.fi/group/titokone/ttk91_ref_en.html)
 
 # Building
