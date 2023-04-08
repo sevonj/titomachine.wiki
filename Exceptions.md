@@ -1,4 +1,4 @@
-When any of the status bits OZUMIS are set in the [[SR|CPU#CU]], the CPU will jump to an exception handler. The check can be disabled by setting interrupt disable on the SR.
+When any of the status bits OZUMIS are set in the [SR](CPU#CU), the CPU will jump to an exception handler. The check can be disabled by setting interrupt disable on the SR.
 
 # Exception Handlers
 An exception handler is a piece of TTK-code that determines what to do in case of an exception.
@@ -7,7 +7,7 @@ On TTK-91, there are three types of exceptions:
 - **Trap:**  
 The program has done something that triggered an exception.
 - **Interrupt:**  
-A device has caused an exception. See [[PIC]] for details on how to use interrupts.
+A device has caused an exception. See [PIC](PIC) for details on how to use interrupts.
 - **Supervisor Call (SVC):**  
 The program has explicitly called the system software with `SVC` instruction.
 

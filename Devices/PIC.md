@@ -41,7 +41,7 @@ Write Behaviour:
 | 1    | any   | Set Mask Register. If a bit is cleared, it is also cleared in Flag Register |
 | 2    | any   | Set Timer Reload Value. Resets timer.                                       |
 
-Read more about interrupt handling at [[Exceptions]] page.
+Read more about interrupt handling at [Exceptions](Exceptions) page.
 
 # Timer
 The builtin timer decrements every millisecond. When it reaches 0, it sets the timer interrupt flag and resets to its reload value. The timer is an unsigned 32-bit integer. Reload value 0 disables the timer. The reload value is by default 0.
