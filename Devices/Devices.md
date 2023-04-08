@@ -3,10 +3,11 @@ The machine has both memory mapped (MMIO), and port mapped (PMIO) devices. MMIO 
 Some ports and addresses are read or write only. Don't write into the keyboard, for example. The device page should have an explanation on R/W behaviour.
 
 ### Memory Map
-| Addr range (hex) | (decimal)    | Name                                 | Description     |
-| ---------------- | ------------ | ------------------------------------ | --------------- |
-| 0x0000..=0x1FFF  | 0000..=8191  | RAM                                  | 32 kB of ram    |
-| 0x2000..=0x6AFF  | 8192..=27391 | [[Display_Classic\|Display_Classic]] | Graphics screen |
+| Addr range (hex) | (decimal)     | Name                                                          | Description     |
+| ---------------- | ------------- | ------------------------------------------------------------- | --------------- |
+| 0x0000..=0x1FFF  | 0000..=8191   | RAM                                                           | 32 kB of ram    |
+| 0x2000..=0x6AFF  | 8192..=27391  | [[Display_Classic]]                                           | Graphics screen |
+| 0x6B00..=0x6B0F  | 27392..=27407 | [[Interrupt Vector Table\|Exceptions#Interrupt-Vector-Table]] | (TODO)          |
 
 ### Port Map
 | Port | (dec) | Device             | Symbol | Desc                                                  |
