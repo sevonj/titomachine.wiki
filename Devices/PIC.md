@@ -1,45 +1,44 @@
 Programmable Interrupt Controller. This allows devices to trigger interrupts. It also contains a simple builtin timer. 
 
-The PIC contains two 8-bit registers:
-- Mask Register: Which interrupts can fire
-- Flag Register: Currently firing interrupts
-
-Size of the registers may be increased later.
+The PIC contains two registers:
+- Mask Register: Determines which interrupts can fire
+- Flag Register: Tells currently firing interrupts
 
 Interrupt map (subject to change):
-| Bit | Device |
-| --- | ------ |
-| 0   |        |
-| 1   | Timer  |
-| 2   |        |
-| 3   |        |
-| 4   |        |
-| 5   |        |
-| 6   |        |
-| 7   |        |
+| Bit | Device                                                 |
+| --- | ------------------------------------------------------ |
+| 0   |                                                        |
+| 1   | Timer                                                  |
+| 2   | [Display](Display_Classic#Interrupts) (not implemented) |
+| 3   |                                                        |
+| 4   |                                                        |
+| 5   |                                                        |
+| 6   |                                                        |
+| 7   |                                                        |
+| ..  |                                                        |
 
 Ports:
-| Port | CPU Port | Name    |
-| ---- | -------- | ------- |
-| 0    | 0x20     | Command |
-| 1    | 0x21     | Mask    |
-| 2    | 0x22     | Timer   |
+| Port | CPU Port | type | Name    |
+| ---- | -------- | ---- | ------- |
+| 0    | 0x20     | RW   | Command |
+| 1    | 0x21     | RW   | Mask    |
+| 2    | 0x22     | RW   | Timer   |
 
 Read Behaviour:
-| Port | Effect                |
-| ---- | --------------------- |
-| 0    | Returns Flag Register |
-| 1    | Returns Mask Register |
-| 2    | Returns Timer value   |
+| Port        | Effect                |
+| ----------- | --------------------- |
+| 0 (Command) | Returns Flag Register |
+| 1 (Mask)    | Returns Mask Register |
+| 2 (Timer)   | Returns Timer value   |
 
 Write Behaviour:
-| Port | Value | Effect                                                                      |
-| ---- | ----- | --------------------------------------------------------------------------- |
-| 0    | 0     | Clear Flag Register                                                         |
-| 0    | 1     | Disable PIC (doesn't affect Mask or Flag registers)                         |
-| 0    | 2     | Enable PIC (doesn't affect Mask or Flag registers)                          |
-| 1    | any   | Set Mask Register. If a bit is cleared, it is also cleared in Flag Register |
-| 2    | any   | Set Timer Reload Value. Resets timer.                                       |
+| Port        | Value | Effect                                                                      |
+| ----------- | ----- | --------------------------------------------------------------------------- |
+| 0 (Command) | 0     | Clear Flag Register                                                         |
+| 0 (Command) | 1     | Disable PIC (doesn't affect Mask or Flag registers)                         |
+| 0 (Command) | 2     | Enable PIC (doesn't affect Mask or Flag registers)                          |
+| 1 (Mask)    | any   | Set Mask Register. If a bit is cleared, it is also cleared in Flag Register |
+| 2 (Timer)   | any   | Set Timer Reload Value. Resets timer.                                       |
 
 Read more about interrupt handling at [Exceptions](Exceptions) page.
 
