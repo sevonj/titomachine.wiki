@@ -5,17 +5,17 @@ The PIC contains two registers:
 - Flag Register: Tells currently firing interrupts
 
 Interrupt map (subject to change):
-| Bit | Device                                                 |
-| --- | ------------------------------------------------------ |
-| 0   |                                                        |
-| 1   | Timer                                                  |
-| 2   | [Display](Display_Classic#Interrupts) (not implemented) |
-| 3   |                                                        |
-| 4   |                                                        |
-| 5   |                                                        |
-| 6   |                                                        |
-| 7   |                                                        |
-| ..  |                                                        |
+| Bit | Device                                           | Mask default |
+| --- | ------------------------------------------------ | ------------ |
+| 0   |                                                  | 0            |
+| 1   | Timer                                            | 1            |
+| 2   | [Display](Display_Classic#Interrupts) (untested) | 0            |
+| 3   |                                                  | 0            |
+| 4   |                                                  | 0            |
+| 5   |                                                  | 0            |
+| 6   |                                                  | 0            |
+| 7   |                                                  | 0            |
+| ..  |                                                  |              |
 
 Ports:
 | Port | CPU Port | type | Name    |
