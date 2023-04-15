@@ -20,7 +20,7 @@ You can adjust playback speed in the Options menu.
 The **STEP** button will advance the program by one instruction. You'll be using this a lot.
 
 ## Writing your own program
-Have a quick look at the [language reference](ISA) and [sample programs](https://github.com/sevonj/titomachine/tree/master/programs). Also explore other pages in the wiki, such as [CPU](CPU) Create a new file or open an existing one from the File menu. TTK-91 source files use `.k91` extension.
+Have a quick look at the [language reference](ISA) and [sample programs](https://github.com/sevonj/titomachine/tree/master/programs). Also explore other pages in the wiki, such as [CPU](CPU). Create a new file or open an existing one from the File menu. TTK-91 source files use `.k91` extension.
 
 
 ### Compiler Errors
