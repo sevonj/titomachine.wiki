@@ -1,7 +1,7 @@
 # Quick start
 | ![image](Usage/window_edit.png) |
 | :-----------------------------: |
-|         *Initial view *         |
+|         *Initial view*          |
 
 When opening Titomachine, you'll be greeted with an example program. Before it can be run, it needs to be compiled. To do so, click the **Compile** button. If compilation succeeds, the resulting binary will be loaded to the emulator. 
 
