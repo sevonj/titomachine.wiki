@@ -6,17 +6,17 @@
 When opening Titomachine, you'll be greeted with an example program. Before it can be run, it needs to be compiled. To do so, click the **Compile** button. If compilation succeeds, the resulting binary will be loaded to the emulator. 
 
 ## Playback
-| ![image](Usage/window_emu.png) |
-| :----------------------------: |
-|                                |
+|   ![image](Usage/window_emu.png)   |
+| :--------------------------------: |
+| *Emulator. Example program loaded* |
 
-Now that you loaded the the program, click the power button and press play.
+Now that the program has been loaded, click the power button and press play.
 
-|    ![image](Usage/buttons_playback.png)    |
-| :----------------------------------------: |
-| ***ON/OFF**, **PLAY/PAUSE**, and **STEP*** |
+|   ![image](Usage/buttons_playback.png)    |
+| :---------------------------------------: |
+| ***POWER**, **PLAY/PAUSE**, and **STEP*** |
 
-You can adjust playback speed in the **Options** menu.  
+You can adjust playback speed in the Options menu.  
 The **STEP** button will advance the program by one instruction. You'll be using this a lot.
 
 ## Writing your own program
