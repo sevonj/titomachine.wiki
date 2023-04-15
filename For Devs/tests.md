@@ -4,11 +4,10 @@ The project contains tests for some of the fundamental components. Run tests wit
 All sample files are located in programs/tests/
 
 ## Compiler
-The compiler is tested by compiling sample files.
+The compiler is tested by compiling sample files and checking that the binary is identical to expected.
 
-Test code:
- - src/editor.rs
-Samples:
+test code: src/editor.rs  
+samples:
  - test_compiler_addressing.k91 (no test written for this sample yet) 
  - test_compiler_opcodes.k91 (no test written for this sample yet) 
  - test_compiler_variables.k91 
@@ -19,9 +18,8 @@ The disassembler is tested against the compiler:
 The compiled binary is disassembled, and the disassembly is compiled again.
 If both binaries are identical, the test passes.
 
-Test code:
-- src/editor.rs
-Samples:
+test code: src/editor.rs  
+samples:
 - test_compiler_addressing.k91  
 - test_compiler_opcodes.k91  
 
