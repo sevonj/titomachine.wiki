@@ -41,7 +41,7 @@ Most instructions are tested:
 | LOAD    | <ul><li>[]</li></ul>  | (IO file)               |
 | IN      | <ul><li>[]</li></ul>  | (IO file)               |
 | OUT     | <ul><li>[]</li></ul>  | (IO file)               |
-| ADD     | <li>- [x]</li>        | test_cpu_arithmetic.k91 |
+| ADD     | <ul><li>[x] </li></ul> | test_cpu_arithmetic.k91 |
 | SUB     | <ul><li>[x]</li></ul> | test_cpu_arithmetic.k91 |
 | MUL     | <ul><li>[x]</li></ul> | test_cpu_arithmetic.k91 |
 | DIV     | <ul><li>[x]</li></ul> | test_cpu_arithmetic.k91 |
