@@ -7,12 +7,12 @@ All sample files are located in programs/tests/
 
 ## Compiler
 The compiler is tested by compiling sample files and checking that the binary is identical to expected.
-test code: src/editor.rs  
 
-`fn test_compiler_variables()`
+src/editor.rs  
+- fn test_compiler_variables()
 
 samples:
- - test_compiler_variables.k91 
+ - test_compiler_variables.k91
 
 
 ## Disassembler
@@ -20,34 +20,35 @@ The disassembler is tested against the compiler:
 A sample is compiled, then the compiled binary is disassembled, and finally the disassembly is compiled again.
 If both binaries are identical, the test passes.
 
-test file: src/editor.rs  
-`fn test_compiler_disassembler()`  
-samples:
+src/editor.rs  
+- fn test_compiler_disassembler()
+
+samples
 - test_compiler_addressing.k91  
-- test_compiler_opcodes.k91  
+- test_compiler_opcodes.k91
 
 The location of the test code is somewhat stupid for the disassembler. I plan on breaking off the both the compiler and the disassembler into a library; this can be moved then.
 
 ## Loader
-Test file: src/emulator/tests.rs  
-`fn test_loader_ivt()`  
-Tests whether interrupt vector table entries in the program are identified and that IVT is correctly initialized.
+To be moved to loader.rs
+### IVT
+src/emulator/tests.rs
+- fn test_loader_ivt()
 samples:
 - test_loader_ivt.k91
 
-To be moved to loader.rs
+Tests whether interrupt vector table entries in the program are identified and that IVT is correctly initialized.
 
 ## CPU
 The CPU is tested by running sample files and evaluating the result.
-Test file: src/emulator/tests.rs  
 
-### Instructions
-`fn test_cpu_arithmetic()`  
-`fn test_cpu_logical()`  
-`fn test_cpu_jumps()`  
-`fn test_cpu_stack()`  
-
-samples:
+src/emulator/tests.rs
+- fn test_cpu_arithmetic()  
+- fn test_cpu_logical()
+- fn test_cpu_jumps()
+- fn test_cpu_stack()
+ 
+samples
 - test_cpu_arithmetic.k91
 - test_cpu_logical.k91
 - test_cpu_jumps.k91
@@ -104,7 +105,8 @@ TODO:
 - Test that appropriate instructions can trigger traps (overflow, zerodiv)
 
 ### Exceptions
-`fn test_cpu_exceptions()`
+src/emulator/tests.rs
+- fn test_cpu_exceptions()
 
 samples:
 - test_cpu_exceptions.k91
