@@ -7,6 +7,7 @@ TTK-91 is a 32-bit register machine with an easy to use instruction set.
 - [Memory](Memory)
 - [Devices, ports, addresses](Devices)
 - [Documentation from Titokone project](https://www.cs.helsinki.fi/group/titokone/ttk91_ref_en.html)
+- [Developer info](Developers)
 
 # Building
 Building the project is easy:
