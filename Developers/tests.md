@@ -23,7 +23,7 @@ If both binaries are identical, the test passes.
 src/editor.rs  
 - fn test_compiler_disassembler()
 
-samples
+samples:
 - test_compiler_addressing.k91  
 - test_compiler_opcodes.k91
 
@@ -34,6 +34,7 @@ To be moved to loader.rs
 ### IVT
 src/emulator/tests.rs
 - fn test_loader_ivt()
+
 samples:
 - test_loader_ivt.k91
 
@@ -48,7 +49,7 @@ src/emulator/tests.rs
 - fn test_cpu_jumps()
 - fn test_cpu_stack()
  
-samples
+samples:
 - test_cpu_arithmetic.k91
 - test_cpu_logical.k91
 - test_cpu_jumps.k91
