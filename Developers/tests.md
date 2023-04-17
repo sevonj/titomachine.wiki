@@ -1,6 +1,8 @@
 The project contains tests for some of the fundamental components. Run tests with `cargo test`
 
 # Tested modules
+The tests are focused on well defined functionality that should not change in the future. I have had too many bugs appear sometime after initially verifying that the code works.
+
 All sample files are located in programs/tests/
 
 ## Compiler
@@ -18,18 +20,33 @@ The disassembler is tested against the compiler:
 A sample is compiled, then the compiled binary is disassembled, and finally the disassembly is compiled again.
 If both binaries are identical, the test passes.
 
-test code: src/editor.rs  
+test file: src/editor.rs  
+`fn test_compiler_disassembler()`  
 samples:
 - test_compiler_addressing.k91  
 - test_compiler_opcodes.k91  
 
 The location of the test code is somewhat stupid for the disassembler. I plan on breaking off the both the compiler and the disassembler into a library; this can be moved then.
 
+## Loader
+Test file: src/emulator/tests.rs  
+`fn test_loader_ivt()`  
+Tests whether interrupt vector table entries in the program are identified and that IVT is correctly initialized.
+samples:
+- test_loader_ivt.k91
+
+To be moved to loader.rs
 
 ## CPU
 The CPU is tested by running sample files and evaluating the result.
+Test file: src/emulator/tests.rs  
 
-Test code: src/emulator/tests.rs  
+### Instructions
+`fn test_cpu_arithmetic()`  
+`fn test_cpu_logical()`  
+`fn test_cpu_jumps()`  
+`fn test_cpu_stack()`  
+
 samples:
 - test_cpu_arithmetic.k91
 - test_cpu_logical.k91
@@ -85,4 +102,31 @@ TODO:
 - *Shift instructions should be examined in more detail.
 - Test remaining instructions
 - Test interrupt handling
-- Test traps for all appropriate instructions (overflow, zerodiv)
+- Test traps for *all* appropriate instructions (overflow, zerodiv)
+
+### Exceptions
+`fn test_cpu_exceptions()`
+
+Verify that once triggered, exceptions load and execute the correct handler. (Note: This tests the capability to load a handler, not the handlers present in default_os.k91!)
+
+| IVT idx | Exception  | tested?                |
+| ------- | ---------- | ---------------------- |
+| 0       | Trap: O    | <ul><li>[x] </li></ul> |
+| 1       | Trap: Z    | <ul><li>[x] </li></ul> |
+| 2       | Trap: U    | <ul><li>[x] </li></ul> |
+| 3       | Trap: M    | <ul><li>[x] </li></ul> |
+| 4       | unused     | -                      |
+| 5       | unused IRQ | -                      |
+| 6       | IRQ        | <ul><li>[ ] </li></ul> |
+| 7       | unused IRQ | -                      |
+| 8       | unused IRQ | -                      |
+| 9       | unused IRQ | -                      |
+| 10      | unused IRQ | -                      |
+| 11      | SVC =HALT  | <ul><li>[x] </li></ul> |
+| 12      | SVC =READ  | <ul><li>[x] </li></ul> |
+| 13      | SVC =WRITE | <ul><li>[x] </li></ul> |
+| 14      | SVC =TIME  | <ul><li>[x] </li></ul> |
+| 15      | SVC =DATE  | <ul><li>[x] </li></ul> |
+
+samples:
+- test_cpu_exceptions.k91
