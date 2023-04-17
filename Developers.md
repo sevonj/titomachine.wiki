@@ -9,4 +9,4 @@ Rough project structure. The core emulator is run in a separate thread. The emul
 
 Device GUIs create the device panels on the GUI side. Each has mpsc rx/tx with the other ends passed to the device in the emulator.
 
-![image](Developers/package_diag.drawio.svg)
+![image](Developers/package_diag2.drawio.svg)
