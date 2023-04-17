@@ -7,11 +7,11 @@ All sample files are located in programs/tests/
 
 ## Compiler
 The compiler is tested by compiling sample files and checking that the binary is identical to expected.
-
 test code: src/editor.rs  
+
+`fn test_compiler_variables()`
+
 samples:
- - test_compiler_addressing.k91 (no test written for this sample yet) 
- - test_compiler_opcodes.k91 (no test written for this sample yet) 
  - test_compiler_variables.k91 
 
 
@@ -99,15 +99,17 @@ Most instructions are tested:
 | HCF     | <ul><li>[ ] </li></ul> | -                       |
 
 TODO:
-- *Shift instructions should be examined in more detail.
+- *Tests for shift instructions should be examined in more detail.
 - Test remaining instructions
-- Test interrupt handling
-- Test traps for *all* appropriate instructions (overflow, zerodiv)
+- Test that appropriate instructions can trigger traps (overflow, zerodiv)
 
 ### Exceptions
 `fn test_cpu_exceptions()`
 
-Verify that once triggered, exceptions load and execute the correct handler. (Note: This tests the capability to load a handler, not the handlers present in default_os.k91!)
+samples:
+- test_cpu_exceptions.k91
+
+Verify that once triggered, exceptions load and execute the correct handler. (Note: This tests the capability to load a handler, not the handlers in default_os.k91!)
 
 | IVT idx | Exception  | tested?                |
 | ------- | ---------- | ---------------------- |
@@ -128,5 +130,3 @@ Verify that once triggered, exceptions load and execute the correct handler. (No
 | 14      | SVC =TIME  | <ul><li>[x] </li></ul> |
 | 15      | SVC =DATE  | <ul><li>[x] </li></ul> |
 
-samples:
-- test_cpu_exceptions.k91
