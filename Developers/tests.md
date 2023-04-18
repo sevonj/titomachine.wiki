@@ -133,3 +133,16 @@ Verify that once triggered, exceptions load and execute the correct handler. (No
 | 14      | SVC =TIME  | <ul><li>[x] </li></ul> |
 | 15      | SVC =DATE  | <ul><li>[x] </li></ul> |
 
+
+## Devices
+### CRT
+src/emulator/devices/tests.rs
+- fn test_dev_crt()
+
+Test tells the CPU to output 55 to CRT. Test passes if CRT sends 55 to the channel.
+
+### KBD
+src/emulator/devices/tests.rs
+- fn test_dev_kbd()
+
+Test has the CPU execute `IN R2, =KBD`. Test passes if input request is sent and the response is stored to R2.
