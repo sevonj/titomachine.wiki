@@ -99,7 +99,7 @@ Most instructions are tested:
 | POP     | <ul><li>[x] </li></ul> | test_cpu_stack            |
 | PUSHR   | <ul><li>[x] </li></ul> | test_cpu_stack            |
 | POPR    | <ul><li>[x] </li></ul> | test_cpu_stack            |
-| IEXIT   | <ul><li>[ ] </li></ul> | -                         |
+| IEXIT   | <ul><li>[ ] </li></ul> | [Exceptions](#Exceptions) |
 | SVC     | <ul><li>[x] </li></ul> | [Exceptions](#Exceptions) |
 | HLT     | <ul><li>[x] </li></ul> | test_cpu_halt             |
 | HCF     | <ul><li>[x] </li></ul> | test_cpu_halt             |
