@@ -44,61 +44,65 @@ Tests whether interrupt vector table entries in the program are identified and t
 The CPU is tested by running sample files and evaluating the result.
 
 src/emulator/tests.rs
+- fn test_cpu_mmio()
 - fn test_cpu_arithmetic()  
 - fn test_cpu_logical()
 - fn test_cpu_jumps()
+- fn test_cpu_subroutines()
 - fn test_cpu_stack()
+- fn test_cpu_halt()
  
 samples:
 - test_cpu_arithmetic.k91
 - test_cpu_logical.k91
 - test_cpu_jumps.k91
+- test_cpu_subroutines.k91
 - test_cpu_stack.k91
 
 Most instructions are tested:
-| Command | Tested?                | Covered by              |
-| ------- | ---------------------- | ----------------------- |
-| NOP     | <ul><li>[ ] </li></ul> | -                       |
-| STORE   | <ul><li>[ ] </li></ul> | -                       |
-| LOAD    | <ul><li>[ ] </li></ul> | -                       |
-| IN      | <ul><li>[ ] </li></ul> | -                       |
-| OUT     | <ul><li>[ ] </li></ul> | -                       |
-| ADD     | <ul><li>[x] </li></ul> | test_cpu_arithmetic.k91 |
-| SUB     | <ul><li>[x] </li></ul> | test_cpu_arithmetic.k91 |
-| MUL     | <ul><li>[x] </li></ul> | test_cpu_arithmetic.k91 |
-| DIV     | <ul><li>[x] </li></ul> | test_cpu_arithmetic.k91 |
-| MOD     | <ul><li>[x] </li></ul> | test_cpu_arithmetic.k91 |
-| AND     | <ul><li>[x] </li></ul> | test_cpu_logical.k91    |
-| OR      | <ul><li>[x] </li></ul> | test_cpu_logical.k91    |
-| XOR     | <ul><li>[x] </li></ul> | test_cpu_logical.k91    |
-| SHL*    | <ul><li>[x] </li></ul> | test_cpu_logical.k91    |
-| SHR*    | <ul><li>[x] </li></ul> | test_cpu_logical.k91    |
-| NOT     | <ul><li>[x] </li></ul> | test_cpu_logical.k91    |
-| SHRA*   | <ul><li>[x] </li></ul> | test_cpu_logical.k91    |
-| COMP    | <ul><li>[x] </li></ul> | test_cpu_jumps.k91      |
-| JUMP    | <ul><li>[x] </li></ul> | test_cpu_jumps.k91      |
-| JNEG    | <ul><li>[x] </li></ul> | test_cpu_jumps.k91      |
-| JZER    | <ul><li>[x] </li></ul> | test_cpu_jumps.k91      |
-| JPOS    | <ul><li>[x] </li></ul> | test_cpu_jumps.k91      |
-| JNNEG   | <ul><li>[x] </li></ul> | test_cpu_jumps.k91      |
-| JNZER   | <ul><li>[x] </li></ul> | test_cpu_jumps.k91      |
-| JNPOS   | <ul><li>[x] </li></ul> | test_cpu_jumps.k91      |
-| JLES    | <ul><li>[x] </li></ul> | test_cpu_jumps.k91      |
-| JEQU    | <ul><li>[x] </li></ul> | test_cpu_jumps.k91      |
-| JGRE    | <ul><li>[x] </li></ul> | test_cpu_jumps.k91      |
-| JNLES   | <ul><li>[x] </li></ul> | test_cpu_jumps.k91      |
-| JNEQU   | <ul><li>[x] </li></ul> | test_cpu_jumps.k91      |
-| JNGRE   | <ul><li>[x] </li></ul> | test_cpu_jumps.k91      |
-| CALL    | <ul><li>[ ] </li></ul> | -                       |
-| EXIT    | <ul><li>[ ] </li></ul> | -                       |
-| PUSH    | <ul><li>[x] </li></ul> | test_cpu_stack.k91      |
-| POP     | <ul><li>[x] </li></ul> | test_cpu_stack.k91      |
-| PUSHR   | <ul><li>[x] </li></ul> | test_cpu_stack.k91      |
-| POPR    | <ul><li>[x] </li></ul> | test_cpu_stack.k91      |
-| IEXIT   | <ul><li>[ ] </li></ul> | -                       |
-| SVC     | <ul><li>[ ] </li></ul> | -                       |
-| HLT     | <ul><li>[ ] </li></ul> | -                       |
-| HCF     | <ul><li>[ ] </li></ul> | -                       |
+| Command | Tested?                | Covered by                |
+| ------- | ---------------------- | ------------------------- |
+| NOP     | <ul><li>[ ] </li></ul> | -                         |
+| STORE   | <ul><li>[x] </li></ul> | test_cpu_mmio             |
+| LOAD    | <ul><li>[x] </li></ul> | test_cpu_mmio             |
+| IN      | <ul><li>[ ] </li></ul> | -                         |
+| OUT     | <ul><li>[ ] </li></ul> | -                         |
+| ADD     | <ul><li>[x] </li></ul> | test_cpu_arithmetic       |
+| SUB     | <ul><li>[x] </li></ul> | test_cpu_arithmetic       |
+| MUL     | <ul><li>[x] </li></ul> | test_cpu_arithmetic       |
+| DIV     | <ul><li>[x] </li></ul> | test_cpu_arithmetic       |
+| MOD     | <ul><li>[x] </li></ul> | test_cpu_arithmetic       |
+| AND     | <ul><li>[x] </li></ul> | test_cpu_logical          |
+| OR      | <ul><li>[x] </li></ul> | test_cpu_logical          |
+| XOR     | <ul><li>[x] </li></ul> | test_cpu_logical          |
+| SHL*    | <ul><li>[x] </li></ul> | test_cpu_logical          |
+| SHR*    | <ul><li>[x] </li></ul> | test_cpu_logical          |
+| NOT     | <ul><li>[x] </li></ul> | test_cpu_logical          |
+| SHRA*   | <ul><li>[x] </li></ul> | test_cpu_logical          |
+| COMP    | <ul><li>[x] </li></ul> | test_cpu_jumps            |
+| JUMP    | <ul><li>[x] </li></ul> | test_cpu_jumps            |
+| JNEG    | <ul><li>[x] </li></ul> | test_cpu_jumps            |
+| JZER    | <ul><li>[x] </li></ul> | test_cpu_jumps            |
+| JPOS    | <ul><li>[x] </li></ul> | test_cpu_jumps            |
+| JNNEG   | <ul><li>[x] </li></ul> | test_cpu_jumps            |
+| JNZER   | <ul><li>[x] </li></ul> | test_cpu_jumps            |
+| JNPOS   | <ul><li>[x] </li></ul> | test_cpu_jumps            |
+| JLES    | <ul><li>[x] </li></ul> | test_cpu_jumps            |
+| JEQU    | <ul><li>[x] </li></ul> | test_cpu_jumps            |
+| JGRE    | <ul><li>[x] </li></ul> | test_cpu_jumps            |
+| JNLES   | <ul><li>[x] </li></ul> | test_cpu_jumps            |
+| JNEQU   | <ul><li>[x] </li></ul> | test_cpu_jumps            |
+| JNGRE   | <ul><li>[x] </li></ul> | test_cpu_jumps            |
+| CALL    | <ul><li>[x] </li></ul> | test_cpu_subroutines      |
+| EXIT    | <ul><li>[x] </li></ul> | test_cpu_subroutines      |
+| PUSH    | <ul><li>[x] </li></ul> | test_cpu_stack            |
+| POP     | <ul><li>[x] </li></ul> | test_cpu_stack            |
+| PUSHR   | <ul><li>[x] </li></ul> | test_cpu_stack            |
+| POPR    | <ul><li>[x] </li></ul> | test_cpu_stack            |
+| IEXIT   | <ul><li>[ ] </li></ul> | -                         |
+| SVC     | <ul><li>[x] </li></ul> | [Exceptions](#Exceptions) |
+| HLT     | <ul><li>[x] </li></ul> | test_cpu_halt             |
+| HCF     | <ul><li>[x] </li></ul> | test_cpu_halt             |
 
 TODO:
 - *Tests for shift instructions should be examined in more detail.
@@ -122,7 +126,7 @@ Verify that once triggered, exceptions load and execute the correct handler. (No
 | 3       | Trap: M    | <ul><li>[x] </li></ul> |
 | 4       | unused     | -                      |
 | 5       | unused IRQ | -                      |
-| 6       | IRQ        | <ul><li>[ ] </li></ul> |
+| 6       | IRQ (PIC)  | <ul><li>[ ] </li></ul> |
 | 7       | unused IRQ | -                      |
 | 8       | unused IRQ | -                      |
 | 9       | unused IRQ | -                      |
