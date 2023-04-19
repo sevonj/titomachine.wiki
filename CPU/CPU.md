@@ -39,7 +39,7 @@ The Control Unit mainly commands other components.
 | SR (Status Register)      | Individual bits of this register correspond to current state of operation                                       |
 
 ### Status Bits
-|                      ![image](https://user-images.githubusercontent.com/100710152/229309442-9f34d042-2e7d-410d-9b3b-9151442d2b7e.png)                       |
+|                                                                     ![image](cu_sr.png)                                                                     |
 | :---------------------------------------------------------------------------------------------------------------------------------------------------------: |
 | *If your program fails, you can look at the Status Register for clues. In this example the letter Z tells us that the program attempted to divide by zero.* |
 
@@ -59,7 +59,7 @@ The Control Unit mainly commands other components.
 
 
 
-Status bits GEL are set and cleared by `COMP` instruction. They are used by conditional branching instructions, such as `JLES` (jump if less). If any of the status bits OZUMIS are set, the CPU will move to an exception handler instead of fetching the next instruction. See [[Exceptions]].
+Status bits GEL are set and cleared by `COMP` instruction. They are used by conditional branching instructions, such as `JLES` (jump if less). If any of the status bits OZUMIS are set, the CPU will move to an exception handler instead of fetching the next instruction. See (Exceptions)[Exceptions].
 
 Currently there is no method to access P or D.
 
