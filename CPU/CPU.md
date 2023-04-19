@@ -14,18 +14,19 @@ The Floating Point Unit is responsible for operating on floating point values. T
 
 ## GPRs
 The General Purpose Registers are your local workspace. If you want to operate on a value stored in memory, you need to load to a register first, and store it back to memory once you're done.
-The stack pointer is (TODO explanation) ... fp ...
 
-| Register | Description                                                                                                       |
-| -------- | ----------------------------------------------------------------------------------------------------------------- |
-| R0       | Always returns zero in 2nd operand. Because there is no room for a separate "no register" state, R0 acts as such. |
-| R1       |                                                                                                                   |
-| R2       |                                                                                                                   |
-| R3       |                                                                                                                   |
-| R4       |                                                                                                                   |
-| R5       |                                                                                                                   |
-| R6 (SP)  | Works the same as any GPR, but used for Stack Pointer.                                                            |
-| R7 (FP)  | Works the same as any GPR, but used for Frame Pointer.                                                            |
+| Register | Notes                                |
+| -------- | ------------------------------------ |
+| R0       | Always returns zero in 2nd operand.* |
+| R1       |                                      |
+| R2       |                                      |
+| R3       |                                      |
+| R4       |                                      |
+| R5       |                                      |
+| R6 (SP)  | Reserved for Stack Pointer.          |
+| R7 (FP)  | Reserved for Frame Pointer.          |
+
+*[Explanation](ISA#r0-in-second-operand)
 
 ## CU
 The Control Unit mainly commands other components.
