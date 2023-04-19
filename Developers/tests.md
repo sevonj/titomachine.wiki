@@ -3,7 +3,7 @@ The project contains tests for some of the fundamental components. Run tests wit
 # Tested modules
 The tests are focused on well defined functionality that should not change in the future. I have had too many bugs appear sometime after initially verifying that the code works.
 
-All sample files are located in programs/tests/
+All sample files are located in [programs/tests/](https://github.com/sevonj/titomachine/tree/master/programs/tests)
 
 ## Compiler
 The compiler is tested by compiling sample files and checking that the binary is identical to expected.
