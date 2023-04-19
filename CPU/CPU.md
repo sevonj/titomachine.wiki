@@ -39,7 +39,7 @@ The Control Unit mainly commands other components.
 | SR (Status Register)      | Individual bits of this register correspond to current state of operation                                       |
 
 ### Status Bits
-|                                                                     ![image](cu_sr.png)                                                                     |
+|                                                                     ![image](cu_sr.pnggg)                                                                     |
 | :---------------------------------------------------------------------------------------------------------------------------------------------------------: |
 | *If your program fails, you can look at the Status Register for clues. In this example the letter Z tells us that the program attempted to divide by zero.* |
 
